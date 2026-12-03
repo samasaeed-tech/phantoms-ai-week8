@@ -1,0 +1,25 @@
+[
+    {"id": 1, "type": "direct", "question": "ما هو الهدف الأساسي من المشروع أو المستند؟", "expected_answer": "توضيح الهدف الأساسي الوارد في المستند.", "expected_file": "sample.txt", "expected_page": 1},
+    {"id": 2, "type": "direct", "question": "ما هي أهم نقطة مذكورة في الصفحة الأولى؟", "expected_answer": "النقطة الرئيسية في الصفحة الأولى.", "expected_file": "sample.txt", "expected_page": 1},
+    {"id": 3, "type": "direct", "question": "ما هو التعريف المذكور للمفهوم الأساسي في المستند؟", "expected_answer": "التعريف المحدد للمفهوم الأساسي.", "expected_file": "sample.txt", "expected_page": 1},
+    {"id": 4, "type": "direct", "question": "ما هي الخطوة الأولى المذكورة في الشرح؟", "expected_answer": "الخطوة الأولى كما وردت في النص.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 5, "type": "direct", "question": "ما هو الشرط أو المتطلب الأساسي المذكور؟", "expected_answer": "الشرط الأساسي المذكور في المستند.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 6, "type": "direct", "question": "ما هي النتيجة المتوقعة المذكورة في المستند؟", "expected_answer": "النتيجة المتوقعة كما هي مكتوبة.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 7, "type": "direct", "question": "ما هو المثال العملي المذكور في المستند؟", "expected_answer": "المثال العملي المذكور.", "expected_file": "sample.txt", "expected_page": 3},
+    {"id": 8, "type": "direct", "question": "ما هي الخلاصة أو التوصية الختامية؟", "expected_answer": "الخلاصة الختامية للمستند.", "expected_file": "sample.txt", "expected_page": 3},
+  
+    {"id": 9, "type": "multi_hop", "question": "كيف ترتبط الخطوات الأولى بالنتيجة النهائية المذكورة في المستند؟", "expected_answer": "ربط المعلومات المتفرقة من أكثر من جزء في المستند.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 10, "type": "multi_hop", "question": "ما العلاقة بين الشروط المذكورة والخطوات التطبيقية؟", "expected_answer": "توضيح العلاقة بين الشروط والخطوات.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 11, "type": "multi_hop", "question": "لخص المشكلة والحل معاً بناءً على أجزاء المستند المختلفة.", "expected_answer": "ملخص يجمع المشكلة من موضع والحل من موضع آخر.", "expected_file": "sample.txt", "expected_page": 3},
+    {"id": 12, "type": "multi_hop", "question": "ما هي العناصر الرئيسية التي تتكرر أو تتكامل عبر المستند؟", "expected_answer": "العناصر المتكاملة عبر أكثر من مقطع.", "expected_file": "sample.txt", "expected_page": 3},
+  
+    {"id": 13, "type": "ambiguous_or_paraphrased", "question": "إزاي أستفيد من الكلام ده في التطبيق العملي؟", "expected_answer": "تطبيق الفكرة عملياً كما يشرح المستند.", "expected_file": "sample.txt", "expected_page": 2},
+    {"id": 14, "type": "ambiguous_or_paraphrased", "question": "إيه الزبدة من الموضوع ده باختصار؟", "expected_answer": "الملخص المختصر للموضوع الأساسي.", "expected_file": "sample.txt", "expected_page": 1},
+    {"id": 15, "type": "ambiguous_or_paraphrased", "question": "لو حصلت مشكلة هنا أتصرف إزاي؟", "expected_answer": "التصرف أو الحل المذكور في المستند.", "expected_file": "sample.txt", "expected_page": 3},
+    {"id": 16, "type": "ambiguous_or_paraphrased", "question": "الجزء ده بيخدم إيه بالظبط؟", "expected_answer": "الدور أو الفائدة المذكورة للجزء.", "expected_file": "sample.txt", "expected_page": 1},
+  
+    {"id": 17, "type": "unanswerable", "question": "ما هي تكلفة الاشتراك السنوي لهذا النظام بالدولار؟", "expected_answer": "I don't know", "expected_file": null, "expected_page": null},
+    {"id": 18, "type": "unanswerable", "question": "من هو الفائز ببطولة كأس العالم القادمة؟", "expected_answer": "I don't know", "expected_file": null, "expected_page": null},
+    {"id": 19, "type": "unanswerable", "question": "ما هو رقم الهاتف الرسمي للدعم الفني في فرع أسوان؟", "expected_answer": "I don't know", "expected_file": null, "expected_page": null},
+    {"id": 20, "type": "unanswerable", "question": "ما هي خطوات تثبيت نظام التشغيل لينكس على هاتف آيفون؟", "expected_answer": "I don't know", "expected_file": null, "expected_page": null}
+  ]
