@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مساعد الأسئلة</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 40px 16px;
+      color: #222;
+    }
+    .card {
+      max-width: 650px;
+      margin: auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    button {
+      padding: 11px 22px;
+      font-size: 16px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f0f4ff;
+      display: none;
+    }
+    .error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>مساعد الأسئلة</h1>
+    <p>اكتب سؤالك وسيتم إرساله إلى الـ Backend وعرض النتيجة والمصادر.</p>
+
+    <input id="questionInput" type="text" placeholder="اكتب سؤالك هنا..." />
+    <button id="sendBtn" onclick="sendQuestion()">إرسال</button>
+
+    <div id="resultBox" class="result"></div>
+  </div>
+
+  <script>
+    async function sendQuestion() {
+      const input = document.getElementById("questionInput");
+      const box = document.getElementById("resultBox");
+      const question = input.value;
+
+      box.style.display = "block";
+      box.className = "result";
+      box.innerHTML = "جاري الإرسال...";
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+
+        const data = await response.json();
+        let sourcesHtml = "";
+
+        if (Array.isArray(data.sources) && data.sources.length > 0) {
+          sourcesHtml = "<div><strong>المصادر:</strong><ul>" +
+            data.sources.map(s => `<li>الملف: ${s.file} | الصفحة: ${s.page}</li>`).join("") +
+            "</ul></div>";
+        }
+
+        box.innerHTML = `
+          <p><strong>الإجابة:</strong> ${data.answer ?? ""}</p>
+          <p><strong>الحالة:</strong> ${data.status ?? ""}</p>
+          ${sourcesHtml}
+        `;
+      } catch (err) {
+        box.className = "result error";
+        box.innerHTML = "تعذر الاتصال بالسيرفر، تأكد أن BackEnd.py شغال على المنفذ 8000.";
+      }
+    }
+  </script>
+</body>
+</html>
