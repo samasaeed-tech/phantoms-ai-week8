@@ -1,0 +1,180 @@
+{
+    "name": "Day2 RAG Support Workflow",
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "rag-ask",
+          "responseMode": "responseNode",
+          "options": {}
+        },
+        "id": "webhook-trigger",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2,
+        "position": [240, 300],
+        "webhookId": "day2-rag-ask-webhook"
+      },
+      {
+        "parameters": {
+          "method": "POST",
+          "url": "http://127.0.0.1:8000/ask",
+          "sendBody": true,
+          "specifyBody": "json",
+          "jsonBody": "={{ JSON.stringify({ question: $json.body?.question ?? $json.question ?? '' }) }}",
+          "options": {
+            "timeout": 15000
+          }
+        },
+        "id": "http-ask-api",
+        "name": "HTTP Request",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [480, 300],
+        "onError": "continueErrorOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict"
+            },
+            "conditions": [
+              {
+                "id": "check-answered",
+                "leftValue": "={{ $json.status }}",
+                "rightValue": "answered",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "id": "if-status",
+        "name": "IF",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [720, 220]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ status: 'answered', answer: $json.answer, sources: $json.sources || [] }) }}",
+          "options": {}
+        },
+        "id": "respond-answered",
+        "name": "Respond Answered",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [980, 120]
+      },
+      {
+        "parameters": {
+          "operation": "toJson",
+          "fileName": "unanswered_questions.json",
+          "options": {}
+        },
+        "id": "save-not-found",
+        "name": "Save Unanswered",
+        "type": "n8n-nodes-base.convertToFile",
+        "typeVersion": 1.1,
+        "position": [980, 320]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ status: 'not_found', message: 'هنراجع سؤالك' }) }}",
+          "options": {}
+        },
+        "id": "respond-not-found",
+        "name": "Respond Not Found",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [1220, 320]
+      },
+      {
+        "parameters": {
+          "respondWith": "json",
+          "responseBody": "={{ JSON.stringify({ status: 'error', message: 'تعذر الوصول إلى خدمة الإجابة حالياً، برجاء المحاولة لاحقاً.' }) }}",
+          "options": {
+            "responseCode": 503
+          }
+        },
+        "id": "respond-error",
+        "name": "Respond Error",
+        "type": "n8n-nodes-base.respondToWebhook",
+        "typeVersion": 1.1,
+        "position": [720, 440]
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "HTTP Request",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "node": "IF",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Respond Error",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "IF": {
+        "main": [
+          [
+            {
+              "node": "Respond Answered",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Save Unanswered",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Save Unanswered": {
+        "main": [
+          [
+            {
+              "node": "Respond Not Found",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "pinData": {},
+    "settings": {
+      "executionOrder": "v1"
+    }
+  }
